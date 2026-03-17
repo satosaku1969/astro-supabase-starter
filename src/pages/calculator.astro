@@ -1,0 +1,83 @@
+---
+import Layout from "../components/Layout.astro";
+---
+
+<Layout title="គណនាប្រាក់លក់">
+  <h1 class="mb-8 text-4xl font-bold">គណនាប្រាក់លក់</h1>
+
+  <section class="mb-8">
+    <h2 class="mb-4 text-2xl font-semibold">📦 ផលិតផល</h2>
+    <div class="flex flex-wrap gap-3">
+      <input
+        id="name"
+        type="text"
+        placeholder="ឈ្មោះផលិតផល"
+        class="rounded border border-neutral-600 bg-neutral-700 px-4 py-2 text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <input
+        id="price"
+        type="number"
+        placeholder="តម្លៃ"
+        class="rounded border border-neutral-600 bg-neutral-700 px-4 py-2 text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <input
+        id="cost"
+        type="number"
+        placeholder="ថ្លៃដើម"
+        class="rounded border border-neutral-600 bg-neutral-700 px-4 py-2 text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <button
+        id="saveBtn"
+        class="rounded bg-blue-600 px-6 py-2 font-semibold text-white hover:bg-blue-700 transition-colors"
+      >
+        រក្សាទុក
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="mb-4 text-2xl font-semibold">💰 លក់ថ្ងៃនេះ</h2>
+    <div class="flex flex-wrap gap-3">
+      <input
+        id="quantity"
+        type="number"
+        placeholder="ចំនួន"
+        class="rounded border border-neutral-600 bg-neutral-700 px-4 py-2 text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <button
+        id="calcBtn"
+        class="rounded bg-green-600 px-6 py-2 font-semibold text-white hover:bg-green-700 transition-colors"
+      >
+        គណនា
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-4 text-2xl font-semibold">📊 លទ្ធផល</h2>
+    <div id="result" class="rounded bg-neutral-700 p-6 text-lg leading-relaxed"></div>
+  </section>
+</Layout>
+
+<script>
+  let product = { name: "", price: 0, cost: 0 };
+
+  document.getElementById("saveBtn")!.addEventListener("click", () => {
+    product.name = (document.getElementById("name") as HTMLInputElement).value;
+    product.price = Number((document.getElementById("price") as HTMLInputElement).value);
+    product.cost = Number((document.getElementById("cost") as HTMLInputElement).value);
+    alert("បានរក្សាទុក!");
+  });
+
+  document.getElementById("calcBtn")!.addEventListener("click", () => {
+    const q = Number((document.getElementById("quantity") as HTMLInputElement).value);
+    const revenue = product.price * q;
+    const totalCost = product.cost * q;
+    const profit = revenue - totalCost;
+
+    document.getElementById("result")!.innerHTML =
+      "ប្រាក់លក់: $" + revenue + "<br>" +
+      "ថ្លៃដើម: $" + totalCost + "<br>" +
+      "ប្រាក់ចំណេញ: $" + profit;
+  });
+</script>
